@@ -390,6 +390,14 @@ export function ensureDirOrThrow(dir: string, fallbackCode = 'MIGRATION_FAILED')
   }
 }
 
+function isExistingDirectory(targetPath: string): boolean {
+  try {
+    return lstatSync(targetPath).isDirectory()
+  } catch {
+    return false
+  }
+}
+
 export function atomicWriteTextResult(
   targetPath: string,
   content: string,
@@ -398,21 +406,26 @@ export function atomicWriteTextResult(
   const tmp = makeTempPath(targetPath)
   try {
     rejectSymlink(targetPath)
+    if (isExistingDirectory(targetPath)) {
+      return { ok: false, readOnly: false }
+    }
     mkdirSync(resolve(targetPath, '..'), { recursive: true })
     if (!options.skipBackup && existsSync(targetPath)) {
       const bakPath = `${targetPath}.bak`
       rejectSymlink(bakPath)
-      const bakTmp = makeTempPath(bakPath)
-      try {
-        writeFileSync(bakTmp, readFileSync(targetPath))
-        renameSync(bakTmp, bakPath)
-      } catch (err) {
+      if (!isExistingDirectory(bakPath)) {
+        const bakTmp = makeTempPath(bakPath)
         try {
-          if (existsSync(bakTmp)) unlinkSync(bakTmp)
-        } catch {}
-        if (err instanceof Error && err.message === 'INVALID_PATH') throw err
-        if (isFsReadOnlyError(err)) {
-          return { ok: false, readOnly: true }
+          writeFileSync(bakTmp, readFileSync(targetPath))
+          renameSync(bakTmp, bakPath)
+        } catch (err) {
+          try {
+            if (existsSync(bakTmp)) unlinkSync(bakTmp)
+          } catch {}
+          if (err instanceof Error && err.message === 'INVALID_PATH') throw err
+          if (isFsReadOnlyError(err)) {
+            return { ok: false, readOnly: true }
+          }
         }
       }
     }
@@ -439,6 +452,9 @@ export function atomicWriteBinaryOrThrow(targetPath: string, data: Buffer): void
   const tmp = makeTempPath(targetPath)
   try {
     rejectSymlink(targetPath)
+    if (isExistingDirectory(targetPath)) {
+      throw new Error('WRITE_FAILED')
+    }
     mkdirSync(resolve(targetPath, '..'), { recursive: true })
     writeFileSync(tmp, data)
     renameSync(tmp, targetPath)
@@ -446,7 +462,12 @@ export function atomicWriteBinaryOrThrow(targetPath: string, data: Buffer): void
     try {
       if (existsSync(tmp)) unlinkSync(tmp)
     } catch {}
-    if (err instanceof Error && err.message === 'INVALID_PATH') throw err
+    if (
+      err instanceof Error &&
+      (err.message === 'INVALID_PATH' || err.message === 'WRITE_FAILED')
+    ) {
+      throw err
+    }
     throw new Error(isFsReadOnlyError(err) ? 'READ_ONLY_WORKSPACE' : 'WRITE_FAILED')
   }
 }

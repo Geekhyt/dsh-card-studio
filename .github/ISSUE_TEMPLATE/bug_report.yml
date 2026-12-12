@@ -1,0 +1,31 @@
+name: Bug 反馈 / Bug Report
+description: 反馈卡片排版、导出异常或宿主兼容性问题 / Report a rendering, export, or DSH compatibility issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题描述 / What happened?
+      description: 简要说明实际表现与预期表现的差异。
+      placeholder: 例如：在竖排模式下某张卡片导出被裁切，或深色主题下某项控件对比度异常。
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: 最小复现步骤与卡片内容 / Minimal Reproduction
+      description: 附上触发问题的版式、主题、画布尺寸与最小 Markdown 片段（注意脱敏）。
+      render: text
+    validations:
+      required: false
+
+  - type: input
+    id: env
+    attributes:
+      label: 运行环境 / Environment
+      description: DeepSeek Harness 版本、插件版本与操作系统。
+      placeholder: "DeepSeek Harness v0.2.x, dsh-card-studio v0.1.x, macOS 15"
+    validations:
+      required: true

@@ -1,0 +1,16 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      mock-card:
+        displayName: Mock Card Studio
+        apiKeyEnv: MOCK_CARD_API_KEY
+        api: openai-completions
+        baseURL: http://127.0.0.1:18996/v1
+        models:
+          - id: mock-card-1
+            name: Mock Card 1.0
+            contextWindow: 128000
+- id: agent-default-model
+  config:
+    provider: mock-card
+    model: mock-card-1

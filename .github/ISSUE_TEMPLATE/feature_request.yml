@@ -1,0 +1,21 @@
+name: 功能建议 / Feature Request
+description: 提议新的卡片版式、主题样式、排版或导出能力 / Propose a new template, theme, layout, or export feature
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用场景 / Use Case
+      description: 你希望在方寸卡片中解决什么创作、排版或分享需求？
+      placeholder: 例如：希望在导出长图时支持按章节自动切分多页。
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的交互或配置方式 / Proposed Design
+      description: 如果已有初步的界面位置或参数设想，欢迎直接写在这里。
+    validations:
+      required: false

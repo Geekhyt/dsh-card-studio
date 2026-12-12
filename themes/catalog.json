@@ -1,0 +1,1214 @@
+[
+  {
+    "schema": 1,
+    "id": "tianguang/chenwu",
+    "name": {
+      "zh-CN": "晨雾",
+      "zh-TW": "晨霧",
+      "en": "Morning Mist"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#DDD4F6",
+        "#FDDCE0",
+        "#F9F1CF"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#6B5CA8",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/zhaoxia",
+    "name": {
+      "zh-CN": "朝霞",
+      "zh-TW": "朝霞",
+      "en": "Dawn Glow"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#FCD5BD",
+        "#F2C2E4",
+        "#C7DCF9"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B33D27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/mitao",
+    "name": {
+      "zh-CN": "蜜桃",
+      "zh-TW": "蜜桃",
+      "en": "Peach"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#FFE0CE",
+        "#FFC9BC",
+        "#FFB4A6"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B33D27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/bohe",
+    "name": {
+      "zh-CN": "薄荷",
+      "zh-TW": "薄荷",
+      "en": "Mint"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#C7F2DA",
+        "#BBECE6",
+        "#B1E3F0"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#1F725B",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/haiyan",
+    "name": {
+      "zh-CN": "海盐",
+      "zh-TW": "海鹽",
+      "en": "Sea Salt"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#D2E9FA",
+        "#BDD8F7",
+        "#AEC8F5"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#2E529E",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/wanying",
+    "name": {
+      "zh-CN": "晚樱",
+      "zh-TW": "晚櫻",
+      "en": "Sakura"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#FAD3E2",
+        "#F0CBEB",
+        "#DFC8F4"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#9E345E",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/maitian",
+    "name": {
+      "zh-CN": "麦田",
+      "zh-TW": "麥田",
+      "en": "Wheatfield"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#FBECC0",
+        "#F8DB9F",
+        "#F2C383"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#9B4F30",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/qingci",
+    "name": {
+      "zh-CN": "青瓷",
+      "zh-TW": "青瓷",
+      "en": "Celadon"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#D5EAD9",
+        "#DEEDD4",
+        "#EAEFD0"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#356E4F",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/yuebai",
+    "name": {
+      "zh-CN": "月白",
+      "zh-TW": "月白",
+      "en": "Moonlight"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#EDF2F7",
+        "#E1E9F1",
+        "#CFDCE8"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#2B4669",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/ouhe",
+    "name": {
+      "zh-CN": "藕荷",
+      "zh-TW": "藕荷",
+      "en": "Lotus Pale"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#DEC2E4",
+        "#E8C2D2",
+        "#EDD4CE"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#7B3D70",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/songyan",
+    "name": {
+      "zh-CN": "松烟",
+      "zh-TW": "松煙",
+      "en": "Pine Smoke"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#DFE2DC",
+        "#D1D6CE",
+        "#C0C7BD"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#3F4E45",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "tianguang/xueqing",
+    "name": {
+      "zh-CN": "雪青",
+      "zh-TW": "雪青",
+      "en": "Periwinkle"
+    },
+    "series": "tianguang",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#DBD6F8",
+        "#CFCBF7",
+        "#C8D7F8"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#4A4AB0",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/luori",
+    "name": {
+      "zh-CN": "落日",
+      "zh-TW": "落日",
+      "en": "Sunset"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#B8442E",
+        "#9A2E34",
+        "#6E1E36"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFD8B8",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/jiguang",
+    "name": {
+      "zh-CN": "极光",
+      "zh-TW": "極光",
+      "en": "Aurora"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#146B5C",
+        "#0C6082",
+        "#2E4699"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#BDFCE8",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/meiguo",
+    "name": {
+      "zh-CN": "莓果",
+      "zh-TW": "莓果",
+      "en": "Berry"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#962C74",
+        "#6F2B8C",
+        "#422985"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFD0F0",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/shenhai",
+    "name": {
+      "zh-CN": "深海",
+      "zh-TW": "深海",
+      "en": "Deep Sea"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#1E4E8C",
+        "#153B6E",
+        "#0D2342"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#9ED4FF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/hupo",
+    "name": {
+      "zh-CN": "琥珀",
+      "zh-TW": "琥珀",
+      "en": "Amber"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#945616",
+        "#7C3812",
+        "#5A210D"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFE0A8",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/qingning",
+    "name": {
+      "zh-CN": "青柠",
+      "zh-TW": "青檸",
+      "en": "Lime"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#266A34",
+        "#1A5B47",
+        "#124748"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#CCF7A0",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/wuye",
+    "name": {
+      "zh-CN": "午夜",
+      "zh-TW": "午夜",
+      "en": "Midnight"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#33285C",
+        "#211A42",
+        "#100D24"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#C4BEFF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/huolieniao",
+    "name": {
+      "zh-CN": "火烈鸟",
+      "zh-TW": "火烈鳥",
+      "en": "Flamingo"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#A42B4F",
+        "#8E224A",
+        "#69183E"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFCCD9",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/dianguang",
+    "name": {
+      "zh-CN": "电光",
+      "zh-TW": "電光",
+      "en": "Electric"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#3A38B0",
+        "#5C33B2",
+        "#78289E"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#E2C4FF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "nihong/senlin",
+    "name": {
+      "zh-CN": "森林",
+      "zh-TW": "森林",
+      "en": "Forest"
+    },
+    "series": "nihong",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#255A42",
+        "#1A4432",
+        "#0F2B20"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#B2ECCD",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/yantai",
+    "name": {
+      "zh-CN": "砚台",
+      "zh-TW": "硯台",
+      "en": "Inkstone"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#322F2B",
+        "#211F1C",
+        "#12110F"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#F08D77",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/shimo",
+    "name": {
+      "zh-CN": "石墨",
+      "zh-TW": "石墨",
+      "en": "Graphite"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#3E434A",
+        "#2B2F35",
+        "#17191D"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#EFA08D",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/tiehui",
+    "name": {
+      "zh-CN": "铁灰",
+      "zh-TW": "鐵灰",
+      "en": "Iron Gray"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#58606A",
+        "#40464E",
+        "#292D33"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#F2B09E",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/yehang",
+    "name": {
+      "zh-CN": "夜航",
+      "zh-TW": "夜航",
+      "en": "Night Sail"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#1E2D4A",
+        "#131F36",
+        "#09101E"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#9CC6FF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/molv",
+    "name": {
+      "zh-CN": "墨绿",
+      "zh-TW": "墨綠",
+      "en": "Dark Pine"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#1C3B35",
+        "#132B26",
+        "#0A1916"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#9CE2C3",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/jiuhong",
+    "name": {
+      "zh-CN": "酒红",
+      "zh-TW": "酒紅",
+      "en": "Bordeaux"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#4F202E",
+        "#37151F",
+        "#1F0B11"
+      ]
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#F7AEBF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/nuanhui",
+    "name": {
+      "zh-CN": "暖灰",
+      "zh-TW": "暖灰",
+      "en": "Warm Gray"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#DAD4C9",
+        "#CCC5B8",
+        "#B8B0A2"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#A83823",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "mose/subai",
+    "name": {
+      "zh-CN": "素白",
+      "zh-TW": "素白",
+      "en": "Pure White"
+    },
+    "series": "mose",
+    "background": {
+      "type": "linear",
+      "angle": 135,
+      "stops": [
+        "#FAF9F6",
+        "#F1EEE8",
+        "#E6E2DA"
+      ]
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B83E27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/zhusha",
+    "name": {
+      "zh-CN": "朱砂",
+      "zh-TW": "硃砂",
+      "en": "Cinnabar"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#C8452D"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFE2D8",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/yanzhi",
+    "name": {
+      "zh-CN": "胭脂",
+      "zh-TW": "胭脂",
+      "en": "Carmine"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#B5364B"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFD9E0",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/tenghuang",
+    "name": {
+      "zh-CN": "藤黄",
+      "zh-TW": "藤黃",
+      "en": "Gamboge"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#F2B134"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#7A3E0A",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/zheshi",
+    "name": {
+      "zh-CN": "赭石",
+      "zh-TW": "赭石",
+      "en": "Ochre"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#A5583A"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#FFE4D6",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/songlv",
+    "name": {
+      "zh-CN": "松绿",
+      "zh-TW": "松綠",
+      "en": "Pine Green"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#3D7A5A"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#D6F5E3",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/zhuqing",
+    "name": {
+      "zh-CN": "竹青",
+      "zh-TW": "竹青",
+      "en": "Bamboo"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#7FA88A"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#1E4A30",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/shiqing",
+    "name": {
+      "zh-CN": "石青",
+      "zh-TW": "石青",
+      "en": "Azurite"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#1F6F8B"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#CCEFFF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/dailan",
+    "name": {
+      "zh-CN": "黛蓝",
+      "zh-TW": "黛藍",
+      "en": "Indigo"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#2F4B6E"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#CCE0FF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/ouhe",
+    "name": {
+      "zh-CN": "藕荷",
+      "zh-TW": "藕荷",
+      "en": "Lotus"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#D9C7DD"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#6E3675",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/yuebai",
+    "name": {
+      "zh-CN": "月白",
+      "zh-TW": "月白",
+      "en": "Moon White"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#EAF2F4"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#2F4B6E",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/mibai",
+    "name": {
+      "zh-CN": "米白",
+      "zh-TW": "米白",
+      "en": "Rice White"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#F5EFE4"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B33D27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "guose/mo",
+    "name": {
+      "zh-CN": "墨",
+      "zh-TW": "墨",
+      "en": "Ink Black"
+    },
+    "series": "guose",
+    "background": {
+      "type": "solid",
+      "color": "#1C1B19"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#E2634A",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/xuanzhi",
+    "name": {
+      "zh-CN": "宣纸",
+      "zh-TW": "宣紙",
+      "en": "Xuan Paper"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#F4EFE3",
+      "pattern": "grain"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B33D27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/niupizhi",
+    "name": {
+      "zh-CN": "牛皮纸",
+      "zh-TW": "牛皮紙",
+      "en": "Kraft Paper"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#D8BC95",
+      "pattern": "kraft"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#7A361A",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/fanggeben",
+    "name": {
+      "zh-CN": "方格本",
+      "zh-TW": "方格本",
+      "en": "Grid Pad"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#FBFAF6",
+      "pattern": "grid"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#2F4B6E",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/hengxianben",
+    "name": {
+      "zh-CN": "横线本",
+      "zh-TW": "橫線本",
+      "en": "Ruled Pad"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#FBFAF6",
+      "pattern": "ruled"
+    },
+    "tone": "light",
+    "ink": "#26241F",
+    "inkMuted": "rgba(38,36,31,0.64)",
+    "accent": "#B33D27",
+    "surface": {
+      "fill": "#FFFFFF",
+      "opacity": 0.66
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/lanshai",
+    "name": {
+      "zh-CN": "蓝晒",
+      "zh-TW": "藍曬",
+      "en": "Cyanotype"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#1F4E8C",
+      "pattern": "cyanotype"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#D4E9FF",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  },
+  {
+    "schema": 1,
+    "id": "zhigan/heika",
+    "name": {
+      "zh-CN": "黑卡",
+      "zh-TW": "黑卡",
+      "en": "Black Card"
+    },
+    "series": "zhigan",
+    "background": {
+      "type": "paper",
+      "color": "#1A1A1A",
+      "pattern": "blackcard"
+    },
+    "tone": "dark",
+    "ink": "#F4F1EA",
+    "inkMuted": "rgba(244,241,234,0.72)",
+    "accent": "#E2634A",
+    "surface": {
+      "fill": "#1F1E1B",
+      "opacity": 0.22
+    }
+  }
+]

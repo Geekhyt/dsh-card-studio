@@ -1,0 +1,133 @@
+.sB > .dW:has([data-fc-settings-fonts]) {
+  max-width: 860px;
+
+  & > div:not([class]):not([data-fc-settings-fonts]) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 10px;
+  }
+}
+
+.mgP,
+[data-fc-avatar-feedback],
+[data-fc-settings-fonts] [role="status"] {
+  font-size: 12px;
+  color: var(--k2);
+
+  &[data-tone="error"] {
+    color: var(--fc-danger);
+  }
+
+  &[data-tone="ok"] {
+    color: var(--fc-ok);
+  }
+}
+
+[data-fc-brand-avatar-preview] {
+  width: 28px;
+  height: 28px;
+  object-fit: cover;
+  border: 1px solid var(--bd2);
+  flex: none;
+}
+
+.modalBody {
+  gap: 12px;
+  padding: 4px 0;
+
+  & > div:has(+ .mA) {
+    font-size: 12px;
+    color: var(--k2);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.mR {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  & > span:first-child {
+    width: 48px;
+    flex: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k2);
+  }
+}
+
+.mA {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mE {
+  font-size: 12px;
+  color: var(--fc-danger);
+}
+
+[data-fc-export-status] {
+  font-size: 12px;
+  color: var(--fc-ok);
+}
+
+.upB:has(:focus-visible),
+.colorWell:has(:focus-visible),
+.hlSwatchCustom:has(:focus-visible),
+:is(.root, .modalBody) :is(button, [data-gallery] > div):focus-visible {
+  outline: 2px solid var(--fc);
+  outline-offset: 2px;
+}
+
+:is(
+  .root button:not([role="switch"]):not([role="tab"]),
+  .modalBody button,
+  .upB:not([aria-disabled="true"])
+):active:not(:disabled) {
+  scale: 0.98;
+}
+
+[data-fc-home-card] > [role="button"]:focus-visible {
+  outline: 2px solid var(--fc);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  button.iB:hover:not(:disabled),
+  button.tbI:hover:not(:disabled),
+  button.iHa:hover:not(:disabled),
+  .slR > span:last-child:hover {
+    color: var(--k1);
+  }
+
+  button.bO:hover:not(:disabled),
+  button[data-fc-brand-delete]:hover:not(:disabled) {
+    background: var(--dsw-alias-interactive-bg-hover-danger, rgba(236, 19, 19, 0.06));
+    color: var(--fc-danger);
+  }
+
+  button.bO:hover:not(:disabled) {
+    --dsh-button-outline-color: color-mix(in srgb, var(--fc-danger) 45%, transparent);
+  }
+
+  .upB:not([aria-disabled="true"]):hover {
+    background: var(--hv);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .root,
+  .modalBody {
+    & *,
+    & *::before,
+    & *::after {
+      transition-duration: 0.01ms;
+      animation-duration: 0.01ms;
+    }
+  }
+  [data-fc-font][data-loading],
+  [data-fc-home-loading] div {
+    animation: none;
+  }
+}

@@ -1,0 +1,40 @@
+.shellStateBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 100%;
+  min-height: 220px;
+  padding: 28px;
+  color-scheme: light;
+  color: var(--dsw-alias-label-secondary, light-dark(#5d626e, #9ea4b0));
+  font-size: 13px;
+}
+
+:global([data-ds-dark-theme]) .shellStateBox,
+:global(.dark) .shellStateBox,
+:global([data-theme="dark"]) .shellStateBox {
+  color-scheme: dark;
+}
+
+.shellRetryBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--dsw-radius-sm, 6px);
+  border: 1px solid var(--dsw-alias-border-l2, light-dark(#d8dce6, #323744));
+  background: var(--dsw-alias-bg-base, light-dark(#ffffff, #1b1e26));
+  color: var(--dsw-alias-label-primary, light-dark(#17191e, #eef1f7));
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.shellRetryBtn:hover {
+  background: var(--dsw-alias-interactive-bg-hover, light-dark(#f2f4f8, #272b36));
+}

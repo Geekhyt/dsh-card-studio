@@ -1,0 +1,6 @@
+# dsh-card-studio bundle for DeepSeek Harness.
+# Install: dsh plugin --profile desktop add dsh-card-studio
+- insert:
+    - id: card-studio
+      name: dsh-card-studio
+      config: {}

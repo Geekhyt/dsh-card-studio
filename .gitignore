@@ -1,0 +1,10 @@
+node_modules/
+lib/
+.dsh-dev/
+.agents/
+.audit/
+reports/
+coverage/
+*.log
+.DS_Store
+*.tgz

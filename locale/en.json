@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Card Studio",
+    "description": "Standalone local card studio for DeepSeek Harness — a clean visual container that turns your text and notes into share-ready editorial cards with 48 themes, 7 templates, 8 open-source font pairings, custom footnotes and avatars, auto-pagination, scannable QR codes, and watermark-free 3x export.",
+    "detail": "docs/DETAIL.md"
+  }
+}

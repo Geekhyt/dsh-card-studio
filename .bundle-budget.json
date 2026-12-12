@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "gzipLevel": 9,
+  "chunks": {
+    "lib/index.js": {
+      "maxRawBytes": 262144,
+      "maxGzipBytes": 76800
+    },
+    "lib/client.js": {
+      "maxRawBytes": 92160,
+      "maxGzipBytes": 28672
+    },
+    "lib/client.studio.js": {
+      "maxRawBytes": 307200,
+      "maxGzipBytes": 98304
+    }
+  }
+}

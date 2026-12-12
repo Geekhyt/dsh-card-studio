@@ -1,0 +1,129 @@
+{
+  "name": "dsh-card-studio",
+  "version": "0.1.0",
+  "description": "方寸卡片 (Card Studio) for DeepSeek Harness — a standalone local card container to turn text and notes into share-ready editorial cards with 48 themes, custom gradients, 7 templates, 8 open-source font pairings, custom footnotes, auto-pagination, QR codes, and 3x PNG/JPG/WebP/ZIP export.",
+  "license": "MIT",
+  "author": "Geekhyt",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Geekhyt/dsh-card-studio.git"
+  },
+  "homepage": "https://github.com/Geekhyt/dsh-card-studio#readme",
+  "bugs": {
+    "url": "https://github.com/Geekhyt/dsh-card-studio/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./assets/icon.svg",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./icon": "./assets/icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./themes/catalog.json": "./themes/catalog.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/client.studio.js",
+    "cordis.patch.yml",
+    "assets/icon.svg",
+    "assets/screenshots/hero-editor-light.png",
+    "themes/catalog.json",
+    "docs/DETAIL.md",
+    "docs/DETAIL.zh.md",
+    "docs/DETAIL.zh-TW.md",
+    "locale/*.json",
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "card-studio",
+    "card-generator",
+    "editorial-cards",
+    "share-card",
+    "social-card",
+    "markdown",
+    "typography",
+    "qrcode"
+  ],
+  "engines": {
+    "node": "^22.18.0 || >=24.11.0",
+    "dsh": ">=0.2.2-0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "scripts": {
+    "build": "node --no-warnings ./node_modules/tsdown/dist/run.mjs --config-loader native",
+    "prepack": "npm run build",
+    "lint": "biome check . && node scripts/check-no-comments.mjs && node scripts/check-invariants.mjs",
+    "format": "biome format --write .",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check:comments": "node scripts/check-no-comments.mjs",
+    "check:invariants": "node scripts/check-invariants.mjs",
+    "check:bundle": "node scripts/check-bundle-budget.mjs",
+    "check:host-api": "node scripts/check-host-api.mjs",
+    "dev:env": "node scripts/dev-env.mjs",
+    "qa:e2e": "node scripts/qa-e2e-bot.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh": ">=0.2.2-0",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.7",
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "~18.3.1",
+    "@types/react-dom": "~18.3.1",
+    "happy-dom": "^21.0.4",
+    "lightningcss": "^1.32.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "tsdown": "0.22.14",
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
+  }
+}

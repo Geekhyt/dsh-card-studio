@@ -205,14 +205,26 @@ describe('engineering invariants, locale parity, and bundle budgets', () => {
     expect(readFileSync(resolve(ROOT, 'README.en.md'), 'utf8')).toContain('square')
     expect(readFileSync(resolve(ROOT, 'docs/DETAIL.md'), 'utf8')).toContain('square')
 
+    expect(existsSync(resolve(ROOT, 'assets/icon-180.png'))).toBe(true)
+
     const shotList = JSON.parse(
       readFileSync(resolve(ROOT, 'screenshots.json'), 'utf8'),
     ) as readonly string[]
-    expect(shotList.length).toBeGreaterThanOrEqual(16)
+    expect(shotList.length).toBeGreaterThanOrEqual(1)
+    expect(shotList.length).toBeLessThanOrEqual(8)
     const readmeZh = readFileSync(resolve(ROOT, 'README.md'), 'utf8')
     const readmeEn = readFileSync(resolve(ROOT, 'README.en.md'), 'utf8')
     for (const relShot of shotList) {
       expect(existsSync(resolve(ROOT, relShot)), `missing screenshot ${relShot}`).toBe(true)
+      expect(readmeZh, `README.md missing ${relShot}`).toContain(relShot)
+      expect(readmeEn, `README.en.md missing ${relShot}`).toContain(relShot)
+    }
+    const allShotFiles = readdirSync(resolve(ROOT, 'assets/screenshots'))
+      .filter((name) => name.endsWith('.png'))
+      .sort()
+    expect(allShotFiles.length).toBeGreaterThanOrEqual(16)
+    for (const fileName of allShotFiles) {
+      const relShot = `assets/screenshots/${fileName}`
       expect(readmeZh, `README.md missing ${relShot}`).toContain(relShot)
       expect(readmeEn, `README.en.md missing ${relShot}`).toContain(relShot)
     }

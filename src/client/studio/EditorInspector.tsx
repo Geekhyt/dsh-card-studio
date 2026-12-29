@@ -19,6 +19,8 @@ export type EditorInspectorProps = Omit<
   InspectorTabContext,
   'activeTheme' | 'activePalette' | 'readOnly'
 > & {
+  readonly id?: string
+  readonly labelledBy?: string
   readonly tab: InspectorTab
   readonly activeTheme?: InspectorTabContext['activeTheme']
   readonly activePalette?: InspectorTabContext['activePalette']
@@ -26,7 +28,7 @@ export type EditorInspectorProps = Omit<
 }
 
 export const EditorInspector = memo(function EditorInspector(props: EditorInspectorProps) {
-  const { tab, card, customThemes, readOnly = false } = props
+  const { id, labelledBy, tab, card, customThemes, readOnly = false } = props
   useFontTabPreload(tab === 'text')
   const activeTheme = props.activeTheme ?? resolveThemeById(card.theme, customThemes)
   const activePalette =
@@ -34,7 +36,7 @@ export const EditorInspector = memo(function EditorInspector(props: EditorInspec
   const ctx: InspectorTabContext = { ...props, readOnly, activeTheme, activePalette }
 
   return (
-    <div className={css.inspectorScroll}>
+    <div id={id} role="tabpanel" aria-labelledby={labelledBy} className={css.inspectorScroll}>
       {tab === 'el' ? <InspectorElementsTab ctx={ctx} /> : null}
       {tab === 'bg' ? <InspectorBackdropTab ctx={ctx} /> : null}
       {tab === 'layout' ? <InspectorLayoutTab ctx={ctx} /> : null}

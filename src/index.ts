@@ -1,6 +1,11 @@
 import type { IncomingMessage, ServerResponse } from 'node:http'
 import type { Context } from '@deepseek-ai/cordis'
-import { createCardHttpHandler, type HostAuthChecker } from './host/http-routes.ts'
+import {
+  createCardHttpHandler,
+  type HostAuthChecker,
+  type HostAuthRejection,
+  type HostPeer,
+} from './host/http-routes.ts'
 import { CardStore } from './host/store.ts'
 import { API_PREFIX, PLUGIN_ID } from './shared/constants.ts'
 
@@ -16,12 +21,76 @@ interface WebServerService {
   register(route: {
     readonly kind: 'exact' | 'prefix'
     readonly path: string
-    readonly handler: (req: IncomingMessage, res: ServerResponse) => void | Promise<void>
+    readonly auth?: 'required' | 'anonymous' | 'deny'
+    readonly handler: (
+      req: IncomingMessage,
+      res: ServerResponse,
+      peer?: HostPeer,
+    ) => void | Promise<void>
   }): () => void
 }
 
-interface ConnectionService {
-  requestRejection?(req: IncomingMessage): 401 | 403 | undefined
+export interface ConnectionService {
+  admit?(request: {
+    readonly headers: IncomingMessage['headers']
+    readonly method?: string
+    readonly url: string
+    readonly socket: IncomingMessage['socket']
+  }):
+    | {
+        readonly rejection?: HostAuthRejection
+        readonly peer?: HostPeer
+      }
+    | undefined
+  requestRejection?(req: IncomingMessage): HostAuthRejection | undefined
+}
+
+function rejectFromPeer(peer: HostPeer | undefined): HostAuthRejection | undefined {
+  if (!peer) return 401
+  if (peer.signal?.aborted) return 401
+  if (peer.principal?.kind !== 'owner') return 403
+  return undefined
+}
+
+function normalizeAuthRejection(code: unknown): HostAuthRejection {
+  return code === 401 || code === 403 || code === 503 ? code : 503
+}
+
+export function resolveHostAuthRejection(
+  req: IncomingMessage,
+  peer: HostPeer | undefined,
+  connSvc: ConnectionService | undefined,
+): HostAuthRejection | undefined {
+  if (peer !== undefined) return rejectFromPeer(peer)
+  if (typeof connSvc?.admit === 'function') {
+    let admitted: ReturnType<NonNullable<ConnectionService['admit']>>
+    try {
+      admitted = connSvc.admit({
+        headers: req.headers,
+        method: req.method,
+        url: req.url ?? '/',
+        socket: req.socket,
+      })
+    } catch {
+      return 503
+    }
+    if (admitted && typeof admitted === 'object') {
+      if ('rejection' in admitted && admitted.rejection !== undefined) {
+        return normalizeAuthRejection(admitted.rejection)
+      }
+      return rejectFromPeer(admitted.peer)
+    }
+    return 401
+  }
+  if (typeof connSvc?.requestRejection === 'function') {
+    try {
+      const legacy = connSvc.requestRejection(req)
+      return legacy === undefined ? undefined : normalizeAuthRejection(legacy)
+    } catch {
+      return 503
+    }
+  }
+  return 401
 }
 
 export function apply(ctx: Context, config: Config = {}): void {
@@ -34,14 +103,14 @@ export function apply(ctx: Context, config: Config = {}): void {
     const svc = (depsCtx as unknown as { webServer?: WebServerService }).webServer
     const connSvc = (depsCtx as unknown as { connection?: ConnectionService }).connection
     if (!svc || typeof svc.register !== 'function') return
-    const checkAuth: HostAuthChecker = (req) =>
-      typeof connSvc?.requestRejection === 'function' ? connSvc.requestRejection(req) : 401
+    const checkAuth: HostAuthChecker = (req, peer) => resolveHostAuthRejection(req, peer, connSvc)
     const handler = createCardHttpHandler({ store, checkAuth })
     depsCtx.effect(
       () =>
         svc.register({
           kind: 'prefix',
           path: API_PREFIX,
+          auth: 'required',
           handler,
         }),
       `${PLUGIN_ID}: HTTP routes`,

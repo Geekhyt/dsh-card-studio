@@ -78,7 +78,16 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
   ) => JSX.Element
 
   export interface TagProps {
-    tone?: 'neutral' | 'solid' | 'outline' | 'warning' | 'danger' | 'success' | undefined
+    tone?:
+      | 'neutral'
+      | 'solid'
+      | 'outline'
+      | 'quiet'
+      | 'info'
+      | 'warning'
+      | 'danger'
+      | 'success'
+      | undefined
     className?: string | undefined
     children?: ReactNode
   }
@@ -98,7 +107,7 @@ declare module '@deepseek-ai/dsh-client-ui-primitives' {
     onClose: () => void
     title?: string | undefined
     closeLabel?: string | undefined
-    tone?: 'neutral' | 'warning' | 'danger' | undefined
+    tone?: 'warning' | undefined
     headless?: boolean | undefined
     className?: string | undefined
     contentClassName?: string | undefined

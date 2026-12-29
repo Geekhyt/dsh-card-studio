@@ -922,6 +922,8 @@ export function EditorView({
                     ['text', msg.tabText],
                   ] as const
                 ).map(([v, label]) => ({
+                  id: `fc-insp-tab-${v}`,
+                  panelId: `fc-insp-panel-${v}`,
                   value: v,
                   label: <span data-fc-tab={v}>{label}</span>,
                 }))}
@@ -929,6 +931,8 @@ export function EditorView({
             </div>
 
             <EditorInspector
+              id={`fc-insp-panel-${tab}`}
+              labelledBy={`fc-insp-tab-${tab}`}
               tab={tab}
               card={card}
               settings={settings}

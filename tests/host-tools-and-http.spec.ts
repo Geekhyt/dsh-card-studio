@@ -17,9 +17,14 @@ import { join, resolve } from 'node:path'
 import { PassThrough, Readable } from 'node:stream'
 import { afterEach, describe, expect, it } from 'vitest'
 import { isBlockedSystemPathForPlatform } from '../src/host/fs-security.ts'
-import { createCardHttpHandler, isAllowedOrigin, isLoopbackReq } from '../src/host/http-routes.ts'
+import {
+  createCardHttpHandler,
+  type HostPeer,
+  isAllowedOrigin,
+  isLoopbackReq,
+} from '../src/host/http-routes.ts'
 import { CardStore, sanitizeFileName } from '../src/host/store.ts'
-import { apply } from '../src/index.ts'
+import { apply, type ConnectionService } from '../src/index.ts'
 import { API_ROUTES } from '../src/shared/constants.ts'
 import { createDefaultCard, DEFAULT_BRAND, migrateCardDocument } from '../src/shared/schema.ts'
 import { TIANGUANG_THEMES } from '../src/shared/themes.ts'
@@ -43,13 +48,14 @@ afterEach(() => {
 })
 
 async function invokeHandler(
-  handler: (req: IncomingMessage, res: ServerResponse) => Promise<void>,
+  handler: (req: IncomingMessage, res: ServerResponse, peer?: HostPeer) => Promise<void>,
   options: {
     readonly method?: string
     readonly url: string
     readonly body?: unknown
     readonly rawBody?: string
     readonly headers?: Record<string, string>
+    readonly peer?: HostPeer
   },
 ): Promise<{ readonly status: number; readonly json: Record<string, unknown> }> {
   const payload =
@@ -88,7 +94,7 @@ async function invokeHandler(
   }
   const res = resObj as unknown as ServerResponse
 
-  await handler(req, res)
+  await handler(req, res, options.peer)
   return { status, json: out ? (JSON.parse(out) as Record<string, unknown>) : {} }
 }
 
@@ -1979,5 +1985,157 @@ describe('host store and authenticated HTTP routes', () => {
         chmodSync(baseTmp, 0o755)
       }
     }
+  })
+
+  it('supports DSH 0.4+ peer/admit auth, legacy requestRejection auth, and registers auth: required', async () => {
+    const home = makeTempDir('fc-auth-home-')
+    const mountApply = (connection: ConnectionService) => {
+      let registeredRoute: {
+        readonly kind: string
+        readonly path: string
+        readonly auth?: string
+        readonly handler: (
+          req: IncomingMessage,
+          res: ServerResponse,
+          peer?: HostPeer,
+        ) => Promise<void>
+      } | null = null
+      let requestedDeps: string[] = []
+      const fakeCtx = {
+        inject(deps: string[], fn: (c: unknown) => void) {
+          requestedDeps = deps
+          fn({
+            webServer: {
+              register(route: NonNullable<typeof registeredRoute>) {
+                registeredRoute = route
+                return () => {}
+              },
+            },
+            connection,
+            effect(cb: () => () => void) {
+              cb()
+            },
+          })
+        },
+      }
+      apply(fakeCtx as unknown as Parameters<typeof apply>[0], { dshHome: home })
+      return { route: registeredRoute!, requestedDeps }
+    }
+
+    const peerMounted = mountApply({})
+    expect(peerMounted.requestedDeps).toEqual(['webServer', 'connection'])
+    expect(peerMounted.route.auth).toBe('required')
+    expect(
+      (await invokeHandler(peerMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(401)
+    expect(
+      (
+        await invokeHandler(peerMounted.route.handler, {
+          url: API_ROUTES.health,
+          peer: { principal: { kind: 'owner' } },
+        })
+      ).status,
+    ).toBe(200)
+    const nonOwnerPeer = await invokeHandler(peerMounted.route.handler, {
+      url: API_ROUTES.health,
+      peer: { principal: { kind: 'guest' } },
+    })
+    expect(nonOwnerPeer.status).toBe(403)
+    expect(nonOwnerPeer.json.error).toBe('Forbidden')
+    const abortedOwner = await invokeHandler(peerMounted.route.handler, {
+      url: API_ROUTES.health,
+      peer: { principal: { kind: 'owner' }, signal: { aborted: true } },
+    })
+    expect(abortedOwner.status).toBe(401)
+    expect(abortedOwner.json.error).toBe('Unauthorized')
+
+    const seenAdmitReqs: Array<{
+      readonly headers: IncomingMessage['headers']
+      readonly method?: string
+      readonly url: string
+      readonly socket: IncomingMessage['socket']
+    }> = []
+    let nextAdmitResult: ReturnType<NonNullable<ConnectionService['admit']>> = {
+      peer: { principal: { kind: 'owner' } },
+    }
+    const admitMounted = mountApply({
+      admit(req) {
+        seenAdmitReqs.push(req)
+        return nextAdmitResult
+      },
+    })
+    expect(admitMounted.route.auth).toBe('required')
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(200)
+    expect(seenAdmitReqs).toHaveLength(1)
+    expect(seenAdmitReqs[0]?.method).toBe('GET')
+    expect(seenAdmitReqs[0]?.url).toBe(API_ROUTES.health)
+    expect(seenAdmitReqs[0]?.headers.host).toBe('127.0.0.1:18992')
+    expect(seenAdmitReqs[0]?.socket?.remoteAddress).toBe('127.0.0.1')
+
+    nextAdmitResult = { peer: { principal: { kind: 'guest' } } }
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(403)
+
+    nextAdmitResult = { rejection: 401 }
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(401)
+
+    nextAdmitResult = { rejection: 403 }
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(403)
+
+    nextAdmitResult = { rejection: 503 }
+    const unavailable = await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })
+    expect(unavailable.status).toBe(503)
+    expect(unavailable.json.error).toBe('Service Unavailable')
+
+    nextAdmitResult = {
+      rejection: 500 as unknown as 503,
+      peer: { principal: { kind: 'owner' } },
+    }
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(503)
+
+    nextAdmitResult = undefined
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(401)
+
+    nextAdmitResult = {}
+    expect(
+      (await invokeHandler(admitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(401)
+
+    const throwingAdmitMounted = mountApply({
+      admit() {
+        throw new Error('auth backend boom')
+      },
+    })
+    expect(
+      (await invokeHandler(throwingAdmitMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(503)
+
+    let legacyRejection: 401 | 403 | 503 | undefined
+    const legacyMounted = mountApply({
+      requestRejection: () => legacyRejection,
+    })
+    expect(legacyMounted.route.auth).toBe('required')
+    expect(
+      (await invokeHandler(legacyMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(200)
+    legacyRejection = 401
+    expect(
+      (await invokeHandler(legacyMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(401)
+    legacyRejection = 403
+    expect(
+      (await invokeHandler(legacyMounted.route.handler, { url: API_ROUTES.health })).status,
+    ).toBe(403)
   })
 })

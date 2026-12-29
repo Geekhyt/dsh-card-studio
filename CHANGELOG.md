@@ -4,6 +4,18 @@ All notable changes to `dsh-card-studio` are documented in this file.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-29
+
+### Fixed
+
+- **DeepSeek Harness 0.4 Host HTTP authentication**: Register `/api/card-studio` with `auth: 'required'` and authorize incoming requests from the `webServer`-supplied `peer` (requiring `principal.kind === 'owner'`), falling back to `connection.admit` and legacy `connection.requestRejection` (`>=0.2.2-0`) while staying fail-closed (`401` / `403` / `503`).
+- **Narrow Web drawer top bar alignment**: Reset `.topBar` left padding to `14px` under non-macOS `[data-sidebar-drawer]` frames where DeepSeek Harness `0.4` already offsets `.mainPanel[data-global-panel]` below the floating drawer button.
+- **Primitive IDs and tabpanel semantics**: Scope each `SegmentedControl` instance with a unique React `useId()` suffix to prevent DOM ID collisions when standalone and native DSH settings mount together, bind `EditorInspector` with `role="tabpanel"` and `aria-labelledby`, and align `TagProps` and `ModalProps` types with DSH `0.4`.
+
+### Changed
+
+- **Host API verification gate (`check:host-api`)**: Parse `app.asar` headers directly to inspect package files, fail closed on corrupt `.asar` archives, and verify Host webserver/connection auth contracts alongside client `sessions` workspace contracts (`retainedBy`, `mainView`, `workingDirectory`).
+
 ## [0.1.0] - 2026-12-12
 
 ### Added

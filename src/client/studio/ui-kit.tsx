@@ -15,6 +15,7 @@ import {
   type CSSProperties,
   type DragEvent,
   type ReactNode,
+  useId,
   useRef,
   useState,
 } from 'react'
@@ -181,17 +182,43 @@ export function switchRow(
   )
 }
 
-export function segControl<T extends string>(
-  label: string,
-  value: T,
-  items: readonly (readonly [T, string])[],
-  onChange: (value: T) => void,
-  className?: string,
-  itemAttr?: string,
-  disabled = false,
-) {
+function segIdSlug(raw: string): string {
+  const ascii = raw
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  let hash = 2166136261
+  for (let i = 0; i < raw.length; i += 1) {
+    hash ^= raw.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  const suffix = (hash >>> 0).toString(36)
+  return ascii ? `fc-seg-${ascii}-${suffix}` : `fc-seg-${suffix}`
+}
+
+function ScopedSegmentedControl<T extends string>({
+  baseId,
+  label,
+  value,
+  items,
+  onChange,
+  className,
+  itemAttr,
+  disabled,
+}: {
+  readonly baseId: string
+  readonly label: string
+  readonly value: T
+  readonly items: readonly (readonly [T, string])[]
+  readonly onChange: (value: T) => void
+  readonly className?: string
+  readonly itemAttr?: string
+  readonly disabled: boolean
+}) {
+  const reactId = useId().replace(/[^a-zA-Z0-9_-]/g, '')
   return (
     <SegmentedControl<T>
+      id={`${baseId}-${reactId}`}
       className={className}
       label={label}
       disabled={disabled}
@@ -202,6 +229,29 @@ export function segControl<T extends string>(
         label: itemAttr ? <span {...{ [itemAttr]: v }}>{t}</span> : t,
         disabled,
       }))}
+    />
+  )
+}
+
+export function segControl<T extends string>(
+  label: string,
+  value: T,
+  items: readonly (readonly [T, string])[],
+  onChange: (value: T) => void,
+  className?: string,
+  itemAttr?: string,
+  disabled = false,
+) {
+  return (
+    <ScopedSegmentedControl<T>
+      baseId={segIdSlug(itemAttr ?? label)}
+      label={label}
+      value={value}
+      items={items}
+      onChange={onChange}
+      className={className}
+      itemAttr={itemAttr}
+      disabled={disabled}
     />
   )
 }

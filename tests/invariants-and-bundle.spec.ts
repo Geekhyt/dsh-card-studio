@@ -18,6 +18,7 @@ import {
   measureBufferBytes,
   ratchetBundleBudgets,
 } from '../scripts/check-bundle-budget.mjs'
+import { checkHostApiArchive } from '../scripts/check-host-api.mjs'
 import {
   checkCssInvariants,
   checkCssModuleKeys,
@@ -663,6 +664,182 @@ describe('engineering invariants, locale parity, and bundle budgets', () => {
       expect(reRatcheted.chunks['lib/chunk.js']!.maxGzipBytes).toBeLessThanOrEqual(
         tightened.chunks['lib/chunk.js']!.maxGzipBytes,
       )
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('check-host-api parses ASAR package entries and enforces Host auth and sessions contracts', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dsh-card-asar-'))
+    const buildAsar = (files: Record<string, string>, fileName: string) => {
+      const root: { files: Record<string, unknown> } = { files: {} }
+      const chunks: Buffer[] = []
+      let offset = 0
+      for (const [rel, text] of Object.entries(files)) {
+        const buf = Buffer.from(text, 'utf8')
+        const parts = rel.split('/')
+        let cur = root.files
+        for (let i = 0; i < parts.length - 1; i += 1) {
+          const seg = parts[i]!
+          if (!cur[seg]) cur[seg] = { files: {} }
+          cur = (cur[seg] as { files: Record<string, unknown> }).files
+        }
+        cur[parts[parts.length - 1]!] = { offset: String(offset), size: buf.length }
+        chunks.push(buf)
+        offset += buf.length
+      }
+      const jsonBuf = Buffer.from(JSON.stringify(root), 'utf8')
+      const paddedJsonLen = jsonBuf.length + ((4 - (jsonBuf.length % 4)) % 4)
+      const hdr = Buffer.alloc(16 + paddedJsonLen)
+      hdr.writeUInt32LE(4, 0)
+      hdr.writeUInt32LE(paddedJsonLen + 8, 4)
+      hdr.writeUInt32LE(paddedJsonLen + 4, 8)
+      hdr.writeUInt32LE(jsonBuf.length, 12)
+      jsonBuf.copy(hdr, 16)
+      const outPath = join(dir, fileName)
+      writeFileSync(outPath, Buffer.concat([hdr, ...chunks]))
+      return outPath
+    }
+
+    try {
+      mkdirSync(join(dir, 'proj', 'src'), { recursive: true })
+      writeFileSync(
+        join(dir, 'proj', 'package.json'),
+        JSON.stringify({ dsh: { client: { inject: ['@deepseek-ai/dsh-client-ui-slots'] } } }),
+      )
+      writeFileSync(join(dir, 'proj', 'src', 'a.css'), '.x { color: var(--dsw-alias-bg-base); }')
+
+      const primExports = [
+        'Button',
+        'Input',
+        'Switch',
+        'SegmentedControl',
+        'SegmentedTabs',
+        'Tag',
+        'Pill',
+        'Modal',
+        'IconBrowseOutlineRegular',
+        'IconCheckOutlineRegular',
+        'IconChecklistOutlineRegular',
+        'IconChevronDownOutlineRegular',
+        'IconChevronLeftOutlineRegular',
+        'IconChevronRightOutlineRegular',
+        'IconChevronUpOutlineRegular',
+        'IconCloseOutlineRegular',
+        'IconCopyOutlineRegular',
+        'IconDownloadOutlineRegular',
+        'IconDragHandleOutlineRegular',
+        'IconEditOutlineRegular',
+        'IconFlatListOutlineRegular',
+        'IconLayersOutlineRegular',
+        'IconPanelLeftOutlineRegular',
+        'IconPlusOutlineRegular',
+        'IconQuestionOutlineRegular',
+        'IconRefreshOutlineRegular',
+        'IconSaveOutlineRegular',
+        'IconSearchOutlineRegular',
+        'IconSettingsOutlineRegular',
+        'IconTrashOutlineRegular',
+        'IconUploadOutlineRegular',
+      ]
+        .map((sym) => `${sym}:1`)
+        .join(',')
+
+      const baseFiles: Record<string, string> = {
+        'dsh/package.json': JSON.stringify({ version: '0.4.0-test' }),
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-react/lib/client.js':
+          '["react","react/jsx-runtime","react-dom","react-dom/client"]',
+        'dsh/node_modules/@deepseek-ai/dsh-cordis-client-runner/lib/client.js':
+          '["@deepseek-ai/cordis"]',
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-slots/package.json': '{}',
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-slots/lib/client.js':
+          'sidebar.panellist main settings.section',
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-primitives/lib/client.js': `{${primExports}}`,
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-theme/lib/styles/base.css':
+          ':root { --dsw-alias-bg-base: #fff; }',
+        'dsh/node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js':
+          'class S { register(r) { const a = r.auth; return "webserver/authorize" } }',
+        'dsh/node_modules/@deepseek-ai/dsh-client-connection/lib/index.js':
+          'class C { admit(req) { return req } }',
+        'dsh/node_modules/@deepseek-ai/dsh-api-session-controller/lib/client.js':
+          'const x = { retainedBy: 1, workingDirectory: 1 }',
+        'dsh/node_modules/@deepseek-ai/dsh-client-ui-session/lib/client.js':
+          'const y = { mainView: 1 }',
+      }
+
+      const modernOk = checkHostApiArchive(buildAsar(baseFiles, 'modern.asar'), {
+        projectRoot: join(dir, 'proj'),
+      })
+      expect(modernOk.ok).toBe(true)
+      expect(modernOk.isAsar).toBe(true)
+      expect(modernOk.version).toBe('0.4.0-test')
+
+      const legacyOk = checkHostApiArchive(
+        buildAsar(
+          {
+            ...baseFiles,
+            'dsh/node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js':
+              'class S { register(r) { return r } }',
+            'dsh/node_modules/@deepseek-ai/dsh-client-connection/lib/index.js':
+              'class C { requestRejection(req) { return req } }',
+          },
+          'legacy.asar',
+        ),
+        { projectRoot: join(dir, 'proj') },
+      )
+      expect(legacyOk.ok).toBe(true)
+
+      const missingAuth = checkHostApiArchive(
+        buildAsar(
+          {
+            ...baseFiles,
+            'dsh/node_modules/@deepseek-ai/dsh-host-webserver/lib/index.js':
+              'class S { register(r) { return r } }',
+            'dsh/node_modules/@deepseek-ai/dsh-client-connection/lib/index.js': 'class C {}',
+          },
+          'no-auth.asar',
+        ),
+        { projectRoot: join(dir, 'proj') },
+      )
+      expect(missingAuth.ok).toBe(false)
+      expect(missingAuth.errors.some((e: string) => e.includes('Host auth contract'))).toBe(true)
+
+      const missingSessions = checkHostApiArchive(
+        buildAsar(
+          {
+            ...baseFiles,
+            'dsh/node_modules/@deepseek-ai/dsh-api-session-controller/lib/client.js': '{}',
+            'dsh/node_modules/@deepseek-ai/dsh-client-ui-session/lib/client.js': '{}',
+          },
+          'no-sessions.asar',
+        ),
+        { projectRoot: join(dir, 'proj') },
+      )
+      expect(missingSessions.ok).toBe(false)
+      expect(missingSessions.errors.some((e: string) => e.includes('retainedBy'))).toBe(true)
+      expect(missingSessions.errors.some((e: string) => e.includes('mainView'))).toBe(true)
+      expect(missingSessions.errors.some((e: string) => e.includes('workingDirectory'))).toBe(true)
+
+      const corruptAsar = join(dir, 'corrupt.asar')
+      writeFileSync(corruptAsar, 'not-an-asar-header', 'utf8')
+      const corruptRes = checkHostApiArchive(corruptAsar, {
+        projectRoot: join(dir, 'proj'),
+      })
+      expect(corruptRes.ok).toBe(false)
+      expect(corruptRes.isAsar).toBe(false)
+      expect(corruptRes.errors.some((e: string) => e.includes('failed to parse ASAR'))).toBe(true)
+
+      const plainFallback = join(dir, 'plain.txt')
+      writeFileSync(
+        plainFallback,
+        [...Object.values(baseFiles), '"@deepseek-ai/dsh-client-ui-slots"'].join('\n'),
+        'utf8',
+      )
+      const fallbackRes = checkHostApiArchive(plainFallback, {
+        projectRoot: join(dir, 'proj'),
+      })
+      expect(fallbackRes.ok).toBe(true)
+      expect(fallbackRes.isAsar).toBe(false)
     } finally {
       rmSync(dir, { recursive: true, force: true })
     }

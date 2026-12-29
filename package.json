@@ -1,6 +1,6 @@
 {
   "name": "dsh-card-studio",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "方寸卡片 (Card Studio) for DeepSeek Harness — a standalone local card container to turn text and notes into share-ready editorial cards with 48 themes, custom gradients, 7 templates, 8 open-source font pairings, custom footnotes, auto-pagination, QR codes, and 3x PNG/JPG/WebP/ZIP export.",
   "license": "MIT",
   "author": "Geekhyt",

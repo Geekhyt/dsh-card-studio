@@ -4,7 +4,17 @@ import { isRecord, migrateCardDocument } from '../shared/schema.ts'
 import type { UiLocale } from '../shared/shell-meta.ts'
 import type { BinaryReadResult, CardStore } from './store.ts'
 
-export type HostAuthChecker = (req: IncomingMessage) => 401 | 403 | undefined
+export interface HostPeer {
+  readonly principal?: { readonly kind?: string }
+  readonly signal?: { readonly aborted?: boolean }
+}
+
+export type HostAuthRejection = 401 | 403 | 503
+
+export type HostAuthChecker = (
+  req: IncomingMessage,
+  peer?: HostPeer,
+) => HostAuthRejection | undefined
 
 const TRUSTED_ELECTRON_PROTOCOLS = new Set(['dsh-app:', 'dsh:', 'app:'])
 const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '[::1]', '::1'])
@@ -148,6 +158,7 @@ export function createCardHttpHandler(options: {
   return async function handleCardRequest(
     req: IncomingMessage,
     res: ServerResponse,
+    peer?: HostPeer,
   ): Promise<void> {
     if (!isLoopbackReq(req)) {
       sendJson(res, 403, { ok: false, error: 'Loopback access only' })
@@ -160,11 +171,16 @@ export function createCardHttpHandler(options: {
       sendJson(res, 403, { ok: false, error: 'Origin not allowed' })
       return
     }
-    const rejection = checkAuth?.(req)
+    const rejection = checkAuth?.(req, peer)
     if (rejection !== undefined) {
       sendJson(res, rejection, {
         ok: false,
-        error: rejection === 401 ? 'Unauthorized' : 'Forbidden',
+        error:
+          rejection === 401
+            ? 'Unauthorized'
+            : rejection === 403
+              ? 'Forbidden'
+              : 'Service Unavailable',
       })
       return
     }
